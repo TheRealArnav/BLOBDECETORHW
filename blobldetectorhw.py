@@ -1,7 +1,7 @@
 import cv2
 import numpy as np
 
-img = cv2.imread("C:/Open CV/tree.jpg", cv2.IMREAD_ANYCOLOR)
+img = cv2.imread("C:/Open CV/saved_images/circle.png", cv2.IMREAD_ANYCOLOR)
 greyimg = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
 blurredimg = cv2.blur(greyimg,(3,3))
 
@@ -28,7 +28,7 @@ blurredimg2 = cv2.blur(greyimg2,(3,3))
 
 
 
-circle_detected2 = cv2.HoughCircles(blurredimg2, cv2.HOUGH_GRADIENT,1,20,param1 = 250, param2 = 0, minRadius = 10, maxRadius = 100)
+circle_detected2 = cv2.HoughCircles(blurredimg2, cv2.HOUGH_GRADIENT,1,20,param1 = 30, param2 = 50, minRadius = 10, maxRadius = 50)
 print(circle_detected2)
 circle_detected2 = np.uint16(np.around(circle_detected2))
 for i in circle_detected2[0,:]:
